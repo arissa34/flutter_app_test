@@ -15,9 +15,14 @@ flutter run
 
 ## Compilation Felfel Labs
 
-Le fichier `felfel.yaml`, à la racine du dépôt, sélectionne le moteur Flutter et produit un APK Android Debug.
+Le fichier `felfel.yaml` version 2, à la racine du dépôt, définit deux workflows nommés :
 
-Dans Felfel Labs, sélectionner ce dépôt et une branche, un tag ou un commit, puis lancer un build Android. La station doit disposer de l’image Flutter préparée avec les SDK et les caches correspondant au projet. La compilation utilise un conteneur jetable sans réseau, sans accès aux comptes du Mac, et sans jeton Git. L’APK obtenu est importé dans App Manager.
+- `android-debug` : dépendances, analyse, tests puis compilation APK et rapport de build.
+- `android-checks` : analyse et tests uniquement.
+
+Les étapes sont exécutées dans l’ordre ; une erreur arrête le workflow.
+
+Dans Felfel Labs, sélectionner ce dépôt et une branche, un tag ou un commit, puis choisir le workflow `android-debug` et lancer le build Android. La station doit disposer de l’image Flutter préparée avec les SDK et les caches correspondant au projet. La compilation utilise un conteneur jetable sans réseau, sans accès aux comptes du Mac, et sans jeton Git. L’APK obtenu est importé dans App Manager.
 
 Pour compiler manuellement :
 
