@@ -1,0 +1,5 @@
+version: 1
+android:
+  framework: flutter
+  task: assembleDebug
+  apk: build/app/outputs/flutter-apk/app-debug.apk
