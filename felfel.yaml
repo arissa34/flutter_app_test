@@ -58,7 +58,7 @@ workflows:
       - name: Vérifier le code
         script: flutter analyze --no-pub
       - name: Compiler l’application iOS
-        script: flutter build ios --release --no-codesign --no-pub
+        script: flutter build ios --release --no-codesign --no-pub --verbose
       - name: Récupérer l’application compilée
         script: |
           test -d build/ios/iphoneos/Runner.app
