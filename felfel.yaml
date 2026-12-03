@@ -1,5 +1,6 @@
 version: 2
 
+
 workflows:
   android-debug:
     name: Android — Tests et APK Debug
@@ -25,6 +26,7 @@ workflows:
       - build/app/outputs/flutter-apk/*.apk
       - build/reports/build.txt
 
+
   android-checks:
     name: Android — Analyse et tests
     platform: android
@@ -37,6 +39,8 @@ workflows:
         script: |
           flutter analyze --no-pub
           flutter test --no-pub
+
+
 
 
   ios-release:
@@ -68,3 +72,26 @@ workflows:
     artifacts:
       - build/ios/Runner-unsigned.app.zip
       - build/reports/ios-build.txt
+
+  ios-signed:
+    name: iOS — IPA signée
+    platform: ios
+    max_build_duration: 20
+    environment:
+      flutter: "3.44.0"
+      xcode: "26.3"
+      ios_signing:
+        app_store_connect: true
+    scripts:
+      - name: Préparer les dépendances
+        script: |
+          if [ ! -d ios/Runner.xcodeproj ]; then
+            flutter create --platforms=ios --no-pub .
+          fi
+          flutter pub get
+      - name: Configurer la signature Apple
+        script: felfel-ios-signing --project ios/Runner.xcodeproj
+      - name: Compiler l’IPA signée
+        script: flutter build ipa --release --no-pub --export-options-plist="$FELFEL_EXPORT_OPTIONS_PLIST"
+    artifacts:
+      - build/ios/ipa/*.ipa
