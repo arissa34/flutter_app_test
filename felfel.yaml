@@ -95,3 +95,18 @@ workflows:
         script: flutter build ipa --release --no-pub --export-options-plist="$FELFEL_EXPORT_OPTIONS_PLIST"
     artifacts:
       - build/ios/ipa/*.ipa
+
+  android-release-signed:
+    name: Android — APK Release signée (test)
+    platform: android
+    max_build_duration: 20
+    environment:
+      flutter: "3.44.0"
+      android_signing: felfel-android-test.jks
+    scripts:
+      - name: Préparer les dépendances
+        script: flutter pub get --offline
+      - name: Compiler l’APK Release
+        script: flutter build apk --release --no-pub
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
