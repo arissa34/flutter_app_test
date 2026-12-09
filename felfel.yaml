@@ -149,9 +149,7 @@ workflows:
     environment:
       flutter: "3.44.0"
       ios_signing:
-        certificate: development.p12
-        provisioning_profiles:
-          - development.mobileprovision
+        app_store_connect: true
     scripts:
       - name: Préparer les dépendances
         script: flutter pub get --offline
