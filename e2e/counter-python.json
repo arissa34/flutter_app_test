@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "image": "felfel/e2e-counter:1",
+  "directory": "e2e/python",
+  "mode": "independent",
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "--junitxml=results.xml"
+  ],
+  "junit": "results.xml"
+}

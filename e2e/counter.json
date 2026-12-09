@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "Le compteur démarre à zéro",
+      "steps": [
+        { "action": "assertVisible", "by": "accessibility id", "value": "Nombre de clics : 0" },
+        { "action": "assertVisible", "by": "id", "value": "com.felfellabs.flutter_app_test:id/increment" }
+      ]
+    },
+    {
+      "name": "Deux appuis successifs affichent un puis deux clics",
+      "steps": [
+        { "action": "tap", "by": "id", "value": "com.felfellabs.flutter_app_test:id/increment" },
+        { "action": "assertVisible", "by": "accessibility id", "value": "Nombre de clics : 1" },
+        { "action": "tap", "by": "id", "value": "com.felfellabs.flutter_app_test:id/increment" },
+        { "action": "assertVisible", "by": "accessibility id", "value": "Nombre de clics : 2" }
+      ]
+    }
+  ]
+}

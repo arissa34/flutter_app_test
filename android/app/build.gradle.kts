@@ -25,11 +25,25 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("counterE2e") {
+            // Public fixture for this sample's disposable E2E application.
+            storeFile = rootProject.file("../e2e/counter-demo.p12")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            if (providers.gradleProperty("felfelE2e").orNull == "true") {
+                applicationIdSuffix = ".e2e"
+                signingConfig = signingConfigs.getByName("counterE2e")
+            }
         }
     }
 }
