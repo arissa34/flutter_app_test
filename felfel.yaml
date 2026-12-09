@@ -152,7 +152,7 @@ workflows:
         app_store_connect: true
     scripts:
       - name: Préparer les dépendances
-        script: flutter pub get --offline
+        script: flutter pub get
       - name: Configurer la signature iOS de développement
         script: felfel-ios-signing --project ios/Runner.xcodeproj --configuration Release
       - name: Exporter l’application pour le téléphone
