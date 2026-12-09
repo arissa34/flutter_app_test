@@ -37,3 +37,82 @@ workflows:
         script: |
           flutter analyze --no-pub
           flutter test --no-pub
+
+  android-appium:
+    name: Vérifier le compteur sur les Galaxy et l’iPhone 11
+    platform: android
+    environment:
+      flutter: "3.44.0"
+    scripts:
+      - name: Préparer les dépendances
+        script: flutter pub get --offline
+      - name: Compiler l’application de test
+        script: ORG_GRADLE_PROJECT_felfelE2e=true flutter build apk --release --target-platform=android-arm64 --no-pub
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    device_tests:
+      framework: appium
+      suite: e2e/counter.json
+      artifact: build/app/outputs/flutter-apk/app-release.apk
+      companion:
+        workflow: ios-app
+        artifact: build/device-tests/counter.ipa
+        suite: e2e/counter-ios.json
+      max_parallel: 2
+      devices:
+        - "21391a9e23017ece"  # Galaxy S9+
+        - "ios:00008030-001578C2363A802E"  # iPhone 11
+        - "R5CX11GSW9D"        # Galaxy S23 FE
+
+  appium-python:
+    name: Appium Python — Galaxy S9+ et iPhone 11
+    platform: android
+    environment:
+      flutter: "3.44.0"
+    scripts:
+      - name: Préparer les dépendances
+        script: flutter pub get --offline
+      - name: Compiler l’application de test
+        script: ORG_GRADLE_PROJECT_felfelE2e=true flutter build apk --release --target-platform=android-arm64 --no-pub
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    device_tests:
+      framework: appium
+      suite: e2e/counter-python.json
+      artifact: build/app/outputs/flutter-apk/app-release.apk
+      companion:
+        workflow: ios-app
+        artifact: build/device-tests/counter.ipa
+      max_parallel: 2
+      devices:
+        - "21391a9e23017ece"  # Galaxy S9+
+        - "ios:00008030-001578C2363A802E"  # iPhone 11
+
+  ios-app:
+    name: iPhone 11 — Compiler et tester le compteur
+    platform: ios
+    environment:
+      flutter: "3.44.0"
+      ios_signing:
+        certificate: development.p12
+        provisioning_profiles:
+          - development.mobileprovision
+    scripts:
+      - name: Préparer les dépendances
+        script: flutter pub get --offline
+      - name: Configurer la signature iOS de développement
+        script: felfel-ios-signing --project ios/Runner.xcodeproj --configuration Release
+      - name: Exporter l’application pour le téléphone
+        script: |
+          flutter build ipa --release --no-pub --export-options-plist="$FELFEL_EXPORT_OPTIONS_PLIST"
+          set -- build/ios/ipa/*.ipa
+          test "$#" -eq 1 && test -f "$1" || exit 1
+          mkdir -p build/device-tests
+          mv "$1" build/device-tests/counter.ipa
+    artifacts:
+      - build/device-tests/counter.ipa
+    device_tests:
+      framework: appium
+      suite: e2e/counter-ios.json
+      artifact: build/device-tests/counter.ipa
+      device: "ios:00008030-001578C2363A802E"

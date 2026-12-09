@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "Le compteur démarre à zéro",
+      "steps": [
+        { "action": "assertVisible", "by": "accessibility id", "value": "0" },
+        { "action": "assertVisible", "by": "accessibility id", "value": "Increment" }
+      ]
+    },
+    {
+      "name": "Deux appuis successifs affichent un puis deux clics",
+      "steps": [
+        { "action": "tap", "by": "accessibility id", "value": "Increment" },
+        { "action": "assertVisible", "by": "accessibility id", "value": "1" },
+        { "action": "tap", "by": "accessibility id", "value": "Increment" },
+        { "action": "assertVisible", "by": "accessibility id", "value": "2" }
+      ]
+    }
+  ]
+}
